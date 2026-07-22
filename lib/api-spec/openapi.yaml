@@ -3,20 +3,35 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SentinelOS - Industrial AI Safety Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: plant
+    description: Plant overview and status
+  - name: zones
+    description: Plant zone management
+  - name: sensors
+    description: Sensor data and readings
+  - name: workers
+    description: Worker tracking
+  - name: permits
+    description: Work permit management
+  - name: incidents
+    description: Incident detection and management
+  - name: simulation
+    description: Counterfactual simulation
+  - name: agents
+    description: Multi-agent investigation
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +39,390 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /plant/status:
+    get:
+      operationId: getPlantStatus
+      tags: [plant]
+      summary: Overall plant status and risk summary
+      responses:
+        "200":
+          description: Plant status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlantStatus"
+
+  /plant/evidence-graph:
+    get:
+      operationId: getEvidenceGraph
+      tags: [plant]
+      summary: Live evidence graph with nodes and edges
+      responses:
+        "200":
+          description: Evidence graph
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EvidenceGraph"
+
+  /zones:
+    get:
+      operationId: listZones
+      tags: [zones]
+      summary: List all plant zones
+      responses:
+        "200":
+          description: List of zones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Zone"
+
+  /zones/{id}:
+    get:
+      operationId: getZone
+      tags: [zones]
+      summary: Get zone details with workers, sensors, permits
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Zone detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ZoneDetail"
+        "404":
+          description: Not found
+
+  /sensors:
+    get:
+      operationId: listSensors
+      tags: [sensors]
+      summary: List all sensors with latest readings
+      parameters:
+        - name: zoneId
+          in: query
+          schema:
+            type: integer
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of sensors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Sensor"
+
+  /sensors/{id}:
+    get:
+      operationId: getSensor
+      tags: [sensors]
+      summary: Get sensor with reading history
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sensor detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SensorDetail"
+        "404":
+          description: Not found
+
+  /sensors/{id}/readings:
+    get:
+      operationId: getSensorReadings
+      tags: [sensors]
+      summary: Get time-series readings for a sensor (last 60)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Sensor readings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SensorReading"
+
+  /workers:
+    get:
+      operationId: listWorkers
+      tags: [workers]
+      summary: List all workers and their current locations
+      responses:
+        "200":
+          description: List of workers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Worker"
+
+  /permits:
+    get:
+      operationId: listPermits
+      tags: [permits]
+      summary: List all permits
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: zoneId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of permits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Permit"
+    post:
+      operationId: createPermit
+      tags: [permits]
+      summary: Create a new work permit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PermitInput"
+      responses:
+        "201":
+          description: Created permit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Permit"
+
+  /permits/{id}:
+    get:
+      operationId: getPermit
+      tags: [permits]
+      summary: Get permit details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Permit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Permit"
+        "404":
+          description: Not found
+    patch:
+      operationId: updatePermit
+      tags: [permits]
+      summary: Update permit status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PermitUpdate"
+      responses:
+        "200":
+          description: Updated permit
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Permit"
+
+  /incidents:
+    get:
+      operationId: listIncidents
+      tags: [incidents]
+      summary: List all incidents
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of incidents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Incident"
+
+  /incidents/{id}:
+    get:
+      operationId: getIncident
+      tags: [incidents]
+      summary: Get full incident with timeline and analysis
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Incident detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IncidentDetail"
+        "404":
+          description: Not found
+
+  /incidents/{id}/timeline:
+    get:
+      operationId: getIncidentTimeline
+      tags: [incidents]
+      summary: Get ordered timeline events for an incident
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Timeline events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimelineEvent"
+
+  /incidents/{id}/recommendations:
+    get:
+      operationId: getIncidentRecommendations
+      tags: [incidents]
+      summary: Get AI-generated action recommendations for an incident
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recommendations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActionRecommendation"
+
+  /incidents/{id}/agent-reports:
+    get:
+      operationId: getAgentReports
+      tags: [agents]
+      summary: Get multi-agent investigation reports for an incident
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Agent investigation reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentReport"
+
+  /incidents/{id}/audit-report:
+    get:
+      operationId: getAuditReport
+      tags: [incidents]
+      summary: Generate a compliance audit report for an incident
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Audit report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditReport"
+
+  /simulation/counterfactual:
+    post:
+      operationId: runCounterfactualSimulation
+      tags: [simulation]
+      summary: Run a counterfactual simulation on an incident
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SimulationInput"
+      responses:
+        "200":
+          description: Simulation result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SimulationResult"
+
+  /risk/compound:
+    get:
+      operationId: getCompoundRisk
+      tags: [plant]
+      summary: Get current compound risk score across all zones
+      responses:
+        "200":
+          description: Compound risk analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompoundRisk"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +433,588 @@ components:
       required:
         - status
 
+    PlantStatus:
+      type: object
+      required: [riskLevel, riskScore, activeIncidents, workersOnSite, activeSensors, activePermits, zones, timestamp]
+      properties:
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        riskScore:
+          type: number
+        activeIncidents:
+          type: integer
+        workersOnSite:
+          type: integer
+        activeSensors:
+          type: integer
+        activePermits:
+          type: integer
+        alertingSensors:
+          type: integer
+        zones:
+          type: array
+          items:
+            $ref: "#/components/schemas/ZoneSummary"
+        timestamp:
+          type: string
+
+    ZoneSummary:
+      type: object
+      required: [id, name, riskLevel, riskScore, workerCount, sensorCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        riskScore:
+          type: number
+        workerCount:
+          type: integer
+        sensorCount:
+          type: integer
+        hasActiveIncident:
+          type: boolean
+
+    Zone:
+      type: object
+      required: [id, name, description, type, riskLevel, riskScore, x, y, width, height]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        riskScore:
+          type: number
+        x:
+          type: number
+        y:
+          type: number
+        width:
+          type: number
+        height:
+          type: number
+
+    ZoneDetail:
+      type: object
+      required: [id, name, description, type, riskLevel, riskScore, x, y, width, height, workers, sensors, permits, activeIncidentId]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        type:
+          type: string
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        riskScore:
+          type: number
+        x:
+          type: number
+        y:
+          type: number
+        width:
+          type: number
+        height:
+          type: number
+        workers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Worker"
+        sensors:
+          type: array
+          items:
+            $ref: "#/components/schemas/Sensor"
+        permits:
+          type: array
+          items:
+            $ref: "#/components/schemas/Permit"
+        activeIncidentId:
+          type: ["integer", "null"]
+
+    Sensor:
+      type: object
+      required: [id, zoneId, zoneName, name, type, unit, currentValue, threshold, status, alerting]
+      properties:
+        id:
+          type: integer
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        unit:
+          type: string
+        currentValue:
+          type: number
+        threshold:
+          type: number
+        status:
+          type: string
+          enum: [ONLINE, OFFLINE, ALERTING, CRITICAL]
+        alerting:
+          type: boolean
+        lastUpdated:
+          type: string
+        x:
+          type: number
+        y:
+          type: number
+
+    SensorDetail:
+      type: object
+      required: [id, zoneId, zoneName, name, type, unit, currentValue, threshold, status, alerting, readings]
+      properties:
+        id:
+          type: integer
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        unit:
+          type: string
+        currentValue:
+          type: number
+        threshold:
+          type: number
+        status:
+          type: string
+          enum: [ONLINE, OFFLINE, ALERTING, CRITICAL]
+        alerting:
+          type: boolean
+        lastUpdated:
+          type: string
+        readings:
+          type: array
+          items:
+            $ref: "#/components/schemas/SensorReading"
+
+    SensorReading:
+      type: object
+      required: [id, sensorId, value, timestamp]
+      properties:
+        id:
+          type: integer
+        sensorId:
+          type: integer
+        value:
+          type: number
+        timestamp:
+          type: string
+
+    Worker:
+      type: object
+      required: [id, name, role, badgeId, status, zoneId, zoneName]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+        badgeId:
+          type: string
+        status:
+          type: string
+          enum: [ON_SITE, OFF_SITE, EVACUATING, EVACUATED]
+        zoneId:
+          type: ["integer", "null"]
+        zoneName:
+          type: ["string", "null"]
+        enteredAt:
+          type: ["string", "null"]
+
+    Permit:
+      type: object
+      required: [id, title, type, status, zoneId, zoneName, issuedBy, workDescription, validFrom, validTo]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+          enum: [PENDING, ACTIVE, SUSPENDED, CANCELLED, COMPLETED]
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        issuedBy:
+          type: string
+        workDescription:
+          type: string
+        validFrom:
+          type: string
+        validTo:
+          type: string
+        workerIds:
+          type: array
+          items:
+            type: integer
+
+    PermitInput:
+      type: object
+      required: [title, type, zoneId, issuedBy, workDescription, validFrom, validTo]
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        zoneId:
+          type: integer
+        issuedBy:
+          type: string
+        workDescription:
+          type: string
+        validFrom:
+          type: string
+        validTo:
+          type: string
+        workerIds:
+          type: array
+          items:
+            type: integer
+
+    PermitUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [PENDING, ACTIVE, SUSPENDED, CANCELLED, COMPLETED]
+        workDescription:
+          type: string
+        validTo:
+          type: string
+
+    Incident:
+      type: object
+      required: [id, title, description, status, riskScore, riskLevel, zoneId, zoneName, detectedAt, eventCount]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [DETECTING, ACTIVE, INVESTIGATING, RESOLVED, CRITICAL]
+        riskScore:
+          type: number
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        detectedAt:
+          type: string
+        resolvedAt:
+          type: ["string", "null"]
+        eventCount:
+          type: integer
+
+    IncidentDetail:
+      type: object
+      required: [id, title, description, status, riskScore, riskLevel, zoneId, zoneName, detectedAt, eventCount, timeline, recommendations, agentReports]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [DETECTING, ACTIVE, INVESTIGATING, RESOLVED, CRITICAL]
+        riskScore:
+          type: number
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        detectedAt:
+          type: string
+        resolvedAt:
+          type: ["string", "null"]
+        eventCount:
+          type: integer
+        timeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelineEvent"
+        recommendations:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActionRecommendation"
+        agentReports:
+          type: array
+          items:
+            $ref: "#/components/schemas/AgentReport"
+
+    TimelineEvent:
+      type: object
+      required: [id, incidentId, time, eventType, title, description, sourceType, riskDelta, cumulativeRisk, severity]
+      properties:
+        id:
+          type: integer
+        incidentId:
+          type: integer
+        time:
+          type: string
+        eventType:
+          type: string
+          enum: [SENSOR_ALERT, PERMIT_OPENED, WORKER_ENTERED, EQUIPMENT_OFFLINE, PRESSURE_CHANGE, GAS_DETECTION, SYSTEM_ALERT, AI_PREDICTION]
+        title:
+          type: string
+        description:
+          type: string
+        sourceType:
+          type: string
+        sourceId:
+          type: ["integer", "null"]
+        riskDelta:
+          type: number
+        cumulativeRisk:
+          type: number
+        severity:
+          type: string
+          enum: [INFO, WARNING, DANGER, CRITICAL]
+        metadataJson:
+          type: string
+
+    ActionRecommendation:
+      type: object
+      required: [id, incidentId, priority, action, rationale, estimatedImpact, urgency, status]
+      properties:
+        id:
+          type: integer
+        incidentId:
+          type: integer
+        priority:
+          type: integer
+        action:
+          type: string
+        rationale:
+          type: string
+        estimatedImpact:
+          type: string
+        urgency:
+          type: string
+          enum: [IMMEDIATE, HIGH, MEDIUM, LOW]
+        status:
+          type: string
+          enum: [PENDING, ACKNOWLEDGED, COMPLETED, DISMISSED]
+
+    AgentReport:
+      type: object
+      required: [id, incidentId, agentType, agentName, status, findings, confidence, timestamp]
+      properties:
+        id:
+          type: integer
+        incidentId:
+          type: integer
+        agentType:
+          type: string
+          enum: [EVIDENCE, RISK, INVESTIGATION, CRITIC, COMPLIANCE, EMERGENCY, NARRATOR]
+        agentName:
+          type: string
+        status:
+          type: string
+          enum: [RUNNING, COMPLETE, ERROR]
+        findings:
+          type: string
+        confidence:
+          type: number
+        timestamp:
+          type: string
+        citations:
+          type: array
+          items:
+            type: string
+
+    EvidenceGraph:
+      type: object
+      required: [nodes, edges, timestamp]
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphNode"
+        edges:
+          type: array
+          items:
+            $ref: "#/components/schemas/GraphEdge"
+        timestamp:
+          type: string
+
+    GraphNode:
+      type: object
+      required: [id, label, type, riskScore, x, y]
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        type:
+          type: string
+          enum: [SENSOR, WORKER, PERMIT, EQUIPMENT, INCIDENT, ZONE, AGENT]
+        riskScore:
+          type: number
+        x:
+          type: number
+        y:
+          type: number
+        metadataJson:
+          type: string
+
+    GraphEdge:
+      type: object
+      required: [id, source, target, label, weight, riskPropagation]
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+        target:
+          type: string
+        label:
+          type: string
+        weight:
+          type: number
+        riskPropagation:
+          type: number
+
+    SimulationInput:
+      type: object
+      required: [incidentId, variable, value, description]
+      properties:
+        incidentId:
+          type: integer
+        variable:
+          type: string
+          enum: [VENTILATION_START_MINUTES_EARLIER, PERMIT_DELAYED_MINUTES, ADDITIONAL_WORKERS, GAS_LEVEL_INCREASE_PERCENT, MAINTENANCE_DELAY_HOURS]
+        value:
+          type: number
+        description:
+          type: string
+
+    SimulationResult:
+      type: object
+      required: [incidentId, variable, value, originalRisk, simulatedRisk, riskChange, outcome, revisedTimeline, narrative]
+      properties:
+        incidentId:
+          type: integer
+        variable:
+          type: string
+        value:
+          type: number
+        originalRisk:
+          type: number
+        simulatedRisk:
+          type: number
+        riskChange:
+          type: number
+        outcome:
+          type: string
+          enum: [PREVENTED, MITIGATED, UNCHANGED, WORSENED, CATASTROPHIC]
+        revisedTimeline:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimelineEvent"
+        narrative:
+          type: string
+
+    CompoundRisk:
+      type: object
+      required: [overallScore, riskLevel, factors, timestamp]
+      properties:
+        overallScore:
+          type: number
+        riskLevel:
+          type: string
+          enum: [LOW, ELEVATED, HIGH, CRITICAL]
+        factors:
+          type: array
+          items:
+            $ref: "#/components/schemas/RiskFactor"
+        timestamp:
+          type: string
+
+    RiskFactor:
+      type: object
+      required: [name, score, weight, contribution, description]
+      properties:
+        name:
+          type: string
+        score:
+          type: number
+        weight:
+          type: number
+        contribution:
+          type: number
+        description:
+          type: string
+
+    AuditReport:
+      type: object
+      required: [incidentId, generatedAt, summary, complianceChecks, causalChain, recommendations]
+      properties:
+        incidentId:
+          type: integer
+        generatedAt:
+          type: string
+        summary:
+          type: string
+        complianceChecks:
+          type: array
+          items:
+            $ref: "#/components/schemas/ComplianceCheck"
+        causalChain:
+          type: array
+          items:
+            type: string
+        recommendations:
+          type: array
+          items:
+            type: string
+
+    ComplianceCheck:
+      type: object
+      required: [standard, requirement, status, details]
+      properties:
+        standard:
+          type: string
+        requirement:
+          type: string
+        status:
+          type: string
+          enum: [PASS, FAIL, WARNING, N_A]
+        details:
+          type: string

@@ -1,0 +1,288 @@
+The UI is now close to complete.
+
+Do NOT redesign the application.
+
+Do NOT add more pages.
+
+Do NOT add more dashboards.
+
+Instead, spend all remaining effort making the intelligence real and visible.
+
+This product must now clearly satisfy every judging criterion of ET AI Hackathon's Industrial Safety Intelligence problem statement.
+
+Implement the following improvements.
+
+================================================
+
+1. AI DECISION TRACE
+
+Every incident must contain an Explainability Panel.
+
+Instead of simply showing "Risk = 74%",
+
+show exactly WHY.
+
+Example
+
+Gas Sensor
+32%
+
++
+
+Hot Work Permit
+21%
+
++
+
+Worker Presence
+18%
+
++
+
+Ventilation Failure
+19%
+
++
+
+Maintenance Delay
+10%
+
+↓
+
+Compound Risk
+
+100%
+
+Every contribution should be expandable.
+
+Clicking a factor should open supporting evidence.
+
+================================================
+
+2. LIVE COMPOUND RISK ENGINE
+
+Risk must update live whenever
+
+• sensor values change
+
+• permits change
+
+• workers enter
+
+• maintenance starts
+
+Risk should animate.
+
+The dashboard should feel alive.
+
+================================================
+
+3. PREDICTION LEAD TIME
+
+Add a prediction module.
+
+Example
+
+Current Risk
+
+67%
+
+AI Prediction
+
+Explosion probability reaches critical threshold
+
+in
+
+11 minutes
+
+Recommended intervention
+
+Stop Permit PRM-001
+
+Start Ventilation
+
+Evacuate Zone B
+
+This directly matches the judging criterion.
+
+================================================
+
+4. FALSE NEGATIVE PANEL
+
+Show
+
+Single Sensor
+
+↓
+
+No Alert
+
+Fusion AI
+
+↓
+
+Critical Alert
+
+Reason
+
+No individual sensor exceeded alarm threshold.
+
+Only combined reasoning detected the hazard.
+
+This demonstrates reduction in false negatives.
+
+================================================
+
+5. CCTV INTELLIGENCE
+
+Even if simulated,
+
+show
+
+Worker entered restricted zone
+
+No helmet detected
+
+Worker count mismatch
+
+Forklift congestion
+
+These should appear as AI observations.
+
+================================================
+
+6. COMPLIANCE ENGINE
+
+When AI finds a hazard,
+
+show
+
+Violated Standard
+
+OISD xxx
+
+DGMS xxx
+
+Factory Act xxx
+
+Provide
+
+Reason
+
+Evidence
+
+Corrective Action
+
+================================================
+
+7. LIVE TIMELINE
+
+Animate
+
+10:12
+
+Gas increasing
+
+↓
+
+10:14
+
+Hot Work Permit activated
+
+↓
+
+10:15
+
+Maintenance crew enters
+
+↓
+
+10:16
+
+Ventilation fan failure
+
+↓
+
+10:17
+
+AI detects compound risk
+
+↓
+
+10:18
+
+Emergency actions triggered
+
+================================================
+
+8. COUNTERFACTUAL SIMULATOR
+
+Allow
+
+"What if permit delayed 15 minutes?"
+
+"What if ventilation started?"
+
+"What if worker never entered?"
+
+Recalculate risk live.
+
+================================================
+
+9. DEMONSTRATE MULTI-AGENT REASONING
+
+Evidence Agent
+
+↓
+
+Risk Agent
+
+↓
+
+Investigation Agent
+
+↓
+
+Critic Agent
+
+↓
+
+Compliance Agent
+
+↓
+
+Emergency Agent
+
+Each agent should visibly produce an output before handing off to the next.
+
+================================================
+
+10. BUSINESS IMPACT
+
+Show
+
+Lead Time Saved
+
+False Negatives Prevented
+
+Estimated Lives Protected
+
+Potential Downtime Avoided
+
+Estimated Cost Saved
+
+================================================
+
+IMPORTANT
+
+Do not redesign the UI.
+
+Do not add unnecessary pages.
+
+Convert the existing interface into a believable AI Operating System.
+
+Every screen should answer one question:
+
+"What evidence caused the AI to make this decision?"
+
+Optimize purely for winning ET AI Hackathon.

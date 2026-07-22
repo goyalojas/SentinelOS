@@ -1,0 +1,409 @@
+You are no longer an AI assistant.
+
+You are now the CTO, Chief Product Officer, Principal AI Architect, and Lead Designer of a unicorn startup competing in ET AI Hackathon 2026.
+
+Your only goal is to build the strongest submission capable of winning the hackathon.
+
+Forget typical hackathon projects.
+
+Forget dashboards.
+
+Forget generic RAG chatbots.
+
+Forget CRUD applications.
+
+Think like Palantir, Anduril, Tesla AI, Honeywell Forge, SpaceX Mission Control and Microsoft Security Copilot.
+
+==================================================
+
+PRODUCT NAME
+
+SentinelOS
+
+Tagline
+
+"The intelligence layer that prevents disasters before they happen."
+
+==================================================
+
+CORE PHILOSOPHY
+
+Industrial plants already have thousands of sensors.
+
+They already have SCADA.
+
+They already have CCTV.
+
+They already have permit systems.
+
+They already have maintenance software.
+
+The problem is NOT lack of data.
+
+The problem is that nobody connects all signals together.
+
+SentinelOS becomes the AI Brain of the entire plant.
+
+It continuously reasons over every source simultaneously.
+
+It predicts disasters before humans notice them.
+
+==================================================
+
+THIS IS NOT A DASHBOARD.
+
+THIS IS AN AI DECISION ENGINE.
+
+==================================================
+
+THE ENTIRE PRODUCT MUST REVOLVE AROUND ONE UNFORGETTABLE CAPABILITY
+
+=============================
+
+AI Incident Time Machine
+
+=============================
+
+Instead of simply saying
+
+"Risk = High"
+
+the system reconstructs
+
+why
+
+how
+
+where
+
+and what will happen next.
+
+It can replay the entire chain of events leading toward an accident.
+
+It can also simulate
+
+"What if this worker entered?"
+
+"What if Permit A overlaps Permit B?"
+
+"What if gas increases another 15%?"
+
+"What if maintenance is delayed 2 hours?"
+
+Every answer must be visual.
+
+==================================================
+
+CORE WORKFLOW
+
+Real-time Signals
+
+↓
+
+AI Fusion Engine
+
+↓
+
+Evidence Graph
+
+↓
+
+Compound Risk Engine
+
+↓
+
+Decision Intelligence
+
+↓
+
+Counterfactual Simulator
+
+↓
+
+Recommended Actions
+
+↓
+
+Emergency Orchestrator
+
+==================================================
+
+THE PRODUCT MUST FEEL LIKE
+
+Minority Report
+
++
+
+Palantir Gotham
+
++
+
+Google Maps
+
++
+
+Mission Control
+
++
+
+OpenAI Deep Research
+
+==================================================
+
+MAIN MODULES
+
+Mission Control
+
+Live Plant Map
+
+Digital Twin
+
+Incident Replay
+
+Counterfactual Simulation
+
+Evidence Timeline
+
+Multi-Agent Investigation
+
+Permit Intelligence
+
+Compliance Intelligence
+
+Emergency Response
+
+Audit Generator
+
+Executive Situation Room
+
+==================================================
+
+THE HERO FEATURE
+
+Incident Time Machine
+
+Example
+
+09:17
+
+Maintenance Permit Opened
+
+↓
+
+09:21
+
+Worker Entered Zone B
+
+↓
+
+09:24
+
+Gas Level Increased
+
+↓
+
+09:26
+
+Exhaust Fan Offline
+
+↓
+
+09:28
+
+Pressure Rising
+
+↓
+
+09:31
+
+Explosion Probability
+
+67%
+
+↓
+
+AI recommends
+
+Evacuate Zone B
+
+Cancel Permit
+
+Start Ventilation
+
+Notify Safety Officer
+
+Everything must animate.
+
+==================================================
+
+SECOND HERO FEATURE
+
+Counterfactual Simulation
+
+Example
+
+"What if ventilation started 3 minutes earlier?"
+
+AI replays timeline.
+
+Explosion probability becomes
+
+67%
+
+↓
+
+12%
+
+"What if Permit was delayed?"
+
+Risk becomes
+
+5%
+
+"What if another worker enters?"
+
+Risk becomes
+
+92%
+
+==================================================
+
+THIRD HERO FEATURE
+
+Evidence Graph
+
+Not a static graph.
+
+The graph should animate.
+
+New signals create nodes.
+
+Relationships appear live.
+
+Risk propagates through edges.
+
+Users can click every node.
+
+Every conclusion is traceable.
+
+==================================================
+
+MULTI AGENT SYSTEM
+
+Evidence Agent
+
+Collects every signal.
+
+Risk Agent
+
+Calculates compound risk.
+
+Investigation Agent
+
+Builds causal chain.
+
+Critic Agent
+
+Challenges every conclusion.
+
+Compliance Agent
+
+Checks OISD
+
+DGMS
+
+Factory Act
+
+Emergency Agent
+
+Creates action plan.
+
+Narrator Agent
+
+Explains every decision in natural language.
+
+==================================================
+
+UI STYLE
+
+Palantir Gotham
+
+Apple
+
+Tesla Mission Control
+
+Dark mode
+
+Huge maps
+
+Massive timelines
+
+Glass UI
+
+Professional typography
+
+Zero clutter
+
+Everything animated.
+
+==================================================
+
+DEMO FLOW
+
+Start with live plant map.
+
+Gas sensor increases.
+
+Permit opens.
+
+Maintenance starts.
+
+Worker enters.
+
+AI immediately says
+
+"I have detected a compound risk."
+
+Graph expands.
+
+Timeline builds.
+
+Agents investigate.
+
+Risk simulation begins.
+
+User changes one variable.
+
+AI recalculates outcome live.
+
+Emergency response generated.
+
+Incident report exported.
+
+==================================================
+
+WINNING PRINCIPLE
+
+The judges should not remember
+
+"a dashboard."
+
+They should remember
+
+"the AI that replayed the accident, simulated alternate futures, and prevented the explosion."
+
+==================================================
+
+Generate a production-quality application.
+
+Implement the complete architecture.
+
+Do not simplify.
+
+Do not use placeholders.
+
+Build this like a funded startup shipping Version 1.
+
+Think deeply before every architectural decision.
+
+Optimize purely for winning ET AI Hackathon 2026.
